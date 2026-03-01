@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — PROFESSION:NEXT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root {
+  --brand: #6366f1; --brand2: #a855f7; --gold: #f59e0b; --jade: #10b981;
+  --bg: #020817; --surface: rgba(255,255,255,0.05); --border: rgba(255,255,255,0.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.4; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #0f172a; } ::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 6px; }
+.font-display { font-family: 'Fredoka', sans-serif; }
+.grad-text { background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.glass { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); }
+.glass-hover:hover { background: rgba(255,255,255,0.08); border-color: rgba(99,102,241,0.4); transform: translateY(-4px); }
+.btn-glow { box-shadow: 0 0 20px rgba(99,102,241,0.4); transition: box-shadow 0.3s, transform 0.2s; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Nunito', sans-serif; }
+.btn-glow:hover { box-shadow: 0 0 35px rgba(99,102,241,0.7); transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; font-weight: 700; font-size: 16px; padding: 14px 32px; border-radius: 16px; }
+.btn-glass { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); color: #fff; font-weight: 700; font-size: 16px; padding: 14px 32px; border-radius: 16px; cursor: pointer; transition: background 0.2s; font-family: 'Nunito', sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn-glass:hover { background: rgba(255,255,255,0.1); }
+
+/* ── App Layout ── */
+.app-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; min-height: 100vh; background: rgba(2,8,23,0.9); backdrop-filter: blur(20px); border-right: 1px solid rgba(255,255,255,0.06); padding: 20px 12px; position: fixed; left: 0; top: 0; bottom: 0; display: flex; flex-direction: column; z-index: 50; transition: transform 0.3s; }
+.sidebar-logo { padding: 0 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 16px; }
+.logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #6366f1, #a855f7); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+.logo-text { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; color: #fff; }
+.logo-text span { color: #818cf8; }
+.nav-section-label { font-size: 10px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 1.5px; padding: 8px 14px 4px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; color: #64748b; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.2s; margin-bottom: 2px; cursor: pointer; border: none; background: none; width: 100%; font-family: 'Nunito', sans-serif; position: relative; }
+.nav-item:hover { background: rgba(255,255,255,0.05); color: #94a3b8; }
+.nav-item.active { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+.nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 24px; background: linear-gradient(135deg, #6366f1, #a855f7); border-radius: 0 4px 4px 0; }
+.nav-icon { font-size: 18px; min-width: 22px; text-align: center; }
+.nav-badge { margin-left: auto; background: linear-gradient(135deg,#ef4444,#f97316); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+.sidebar-bottom { margin-top: auto; }
+.user-chip { display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 14px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 8px; }
+.avatar { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; font-family: 'Fredoka', sans-serif; }
+.user-name { font-weight: 700; font-size: 13px; color: #e2e8f0; }
+.user-level { font-size: 11px; color: #64748b; }
+.main-content { flex: 1; margin-left: 240px; padding: 24px; max-width: calc(100% - 240px); }
+.page-section { display: none; }
+.page-section.active { display: block; animation: fadeInUp 0.4s ease both; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Cards ── */
+.card { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 24px; }
+.card-title { color: #fff; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.card-sub { color: #475569; font-size: 12px; margin-bottom: 20px; }
+
+/* ── Hero Banner ── */
+.hero-banner { background: linear-gradient(135deg, #4338ca, #6d28d9, #7e22ce); border-radius: 24px; padding: 28px; position: relative; overflow: hidden; margin-bottom: 20px; }
+.hero-banner::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Ccircle cx='30' cy='10' r='2'/%3E%3Ccircle cx='50' cy='10' r='2'/%3E%3Ccircle cx='10' cy='30' r='2'/%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3Ccircle cx='50' cy='30' r='2'/%3E%3Ccircle cx='10' cy='50' r='2'/%3E%3Ccircle cx='30' cy='50' r='2'/%3E%3Ccircle cx='50' cy='50' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.hero-banner-emoji { position: absolute; right: 24px; top: 16px; font-size: 80px; opacity: 0.2; }
+.hero-banner-subtitle { color: #c4b5fd; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.hero-banner-title { color: #fff; font-family: 'Fredoka', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+.hero-banner-desc { color: #c4b5fd; font-size: 13px; max-width: 400px; margin-bottom: 16px; }
+.hero-banner-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.streak-chip { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 700; color: #fff; }
+.banner-btn { display: flex; align-items: center; gap: 6px; background: #fff; color: #4338ca; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 12px; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+.banner-btn:hover { background: #e0e7ff; }
+
+/* ── Mini Stats ── */
+.mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.mini-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 16px; transition: transform 0.2s, border-color 0.2s; cursor: default; }
+.mini-card:hover { transform: translateY(-2px); border-color: rgba(99,102,241,0.3); }
+.mini-icon { font-size: 20px; margin-bottom: 8px; }
+.mini-val { font-family: 'Fredoka', sans-serif; font-size: 28px; font-weight: 700; color: #fff; }
+.mini-label { color: #64748b; font-size: 12px; margin-top: 2px; }
+
+/* ── Dashboard Grid ── */
+.dashboard-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; margin-bottom: 20px; }
+.dashboard-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+/* ── Profession Matches ── */
+.prof-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; transition: background 0.2s; margin-bottom: 4px; cursor: pointer; }
+.prof-item:hover { background: rgba(255,255,255,0.05); }
+.prof-emoji { font-size: 28px; }
+.prof-info { flex: 1; min-width: 0; }
+.prof-name { color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prof-match { color: #10b981; font-size: 11px; font-weight: 700; }
+.prof-bar-wrap { width: 40px; }
+.prof-bar-track { height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+.prof-bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7); border-radius: 99px; }
+
+/* ── Tasks ── */
+.task-item { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 10px; transition: background 0.2s; }
+.task-item.done { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.05); }
+.task-emoji { font-size: 26px; }
+.task-info { flex: 1; }
+.task-label { font-size: 14px; font-weight: 600; color: #fff; }
+.task-item.done .task-label { text-decoration: line-through; color: #64748b; }
+.task-xp { font-size: 12px; font-weight: 700; color: #f59e0b; margin-top: 2px; }
+.task-badge { font-size: 12px; font-weight: 700; color: #10b981; background: rgba(16,185,129,0.1); padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(16,185,129,0.2); }
+.task-link { font-size: 12px; font-weight: 700; color: #fff; background: rgba(99,102,241,0.8); padding: 7px 14px; border-radius: 10px; text-decoration: none; transition: background 0.2s; cursor: pointer; border: none; font-family: 'Nunito', sans-serif; }
+.task-link:hover { background: var(--brand); }
+
+/* ── Activity Feed ── */
+.activity-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.activity-item:last-child { border-bottom: none; }
+.activity-icon { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.activity-text { flex: 1; font-size: 13px; color: #94a3b8; }
+.activity-text strong { color: #fff; }
+.activity-time { font-size: 11px; color: #475569; }
+
+/* ── Games ── */
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.game-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 24px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+.game-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent, rgba(99,102,241,0.03)); opacity: 0; transition: opacity 0.3s; }
+.game-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(99,102,241,0.15); }
+.game-card:hover::before { opacity: 1; }
+.game-card.locked { opacity: 0.5; cursor: not-allowed; }
+.game-emoji { font-size: 48px; margin-bottom: 16px; }
+.game-title { color: #fff; font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+.game-desc { color: #64748b; font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+.game-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tag { background: rgba(99,102,241,0.15); color: #a5b4fc; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+.game-footer { display: flex; align-items: center; justify-content: space-between; }
+.game-xp { display: flex; align-items: center; gap: 6px; color: #f59e0b; font-size: 13px; font-weight: 700; }
+.game-completed { color: #10b981; }
+.game-difficulty { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.diff-easy { background: rgba(16,185,129,0.15); color: #10b981; }
+.diff-medium { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.diff-hard { background: rgba(239,68,68,0.15); color: #ef4444; }
+.game-lock-badge { position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.5); border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: #64748b; }
+
+/* ── Professions ── */
+.search-bar { position: relative; margin-bottom: 16px; }
+.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 16px; pointer-events: none; }
+.search-input { width: 100%; padding: 13px 16px 13px 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: #fff; font-size: 14px; font-family: 'Nunito', sans-serif; outline: none; transition: border-color 0.2s; }
+.search-input:focus { border-color: var(--brand); }
+.search-input::placeholder { color: #475569; }
+.filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 24px; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-btn { white-space: nowrap; padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; border: 1px solid rgba(255,255,255,0.1); background: var(--surface); color: #64748b; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+.filter-btn:hover { color: #fff; }
+.filter-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 4px 16px rgba(99,102,241,0.3); }
+.professions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.prof-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 16px; cursor: pointer; transition: all 0.2s; }
+.prof-card:hover { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+.prof-card-emoji { font-size: 36px; margin-bottom: 8px; }
+.prof-card-name { color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+.prof-card-field { color: #475569; font-size: 12px; margin-bottom: 12px; }
+.match-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+.match-fill { height: 100%; border-radius: 99px; }
+.match-fill.high { background: linear-gradient(90deg,#10b981,#34d399); }
+.match-fill.mid { background: linear-gradient(90deg,#f59e0b,#fbbf24); }
+.match-fill.low { background: #64748b; }
+.match-pct { font-size: 11px; font-weight: 700; }
+.match-pct.high { color: #10b981; } .match-pct.mid { color: #f59e0b; } .match-pct.low { color: #64748b; }
+
+/* ── Tests ── */
+.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.test-card { border-radius: 24px; padding: 28px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+.test-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+.test-card-icon { font-size: 52px; margin-bottom: 16px; }
+.test-card-title { font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.test-card-desc { color: #94a3b8; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.test-card-meta { display: flex; gap: 16px; }
+.test-meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #64748b; }
+.test-result-badge { position: absolute; top: 16px; right: 16px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #10b981; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; }
+
+/* ── Achievements ── */
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.achievement-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 20px; text-align: center; transition: all 0.2s; position: relative; }
+.achievement-card.unlocked { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.05); }
+.achievement-card.unlocked:hover { transform: translateY(-3px); border-color: rgba(245,158,11,0.5); box-shadow: 0 8px 24px rgba(245,158,11,0.15); }
+.achievement-card.locked { opacity: 0.4; }
+.achievement-icon { font-size: 40px; margin-bottom: 10px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); }
+.achievement-card.locked .achievement-icon { filter: grayscale(1) opacity(0.5); }
+.achievement-name { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.achievement-card.locked .achievement-name { color: #475569; }
+.achievement-desc { font-size: 11px; color: #64748b; line-height: 1.4; }
+.achievement-xp { font-size: 11px; font-weight: 700; color: #f59e0b; margin-top: 6px; }
+.locked-overlay { position: absolute; top: 10px; right: 10px; font-size: 14px; }
+
+/* ── Leaderboard ── */
+.leaderboard-list { display: flex; flex-direction: column; gap: 8px; }
+.leaderboard-item { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.05); transition: background 0.2s; }
+.leaderboard-item:hover { background: rgba(255,255,255,0.04); }
+.leaderboard-item.me { border-color: rgba(99,102,241,0.4); background: rgba(99,102,241,0.08); }
+.leaderboard-rank { font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 700; color: #475569; min-width: 32px; text-align: center; }
+.rank-1 { color: #f59e0b; text-shadow: 0 0 12px rgba(245,158,11,0.5); }
+.rank-2 { color: #94a3b8; }
+.rank-3 { color: #cd7c2f; }
+.lb-avatar { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; font-size: 20px; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+.lb-info { flex: 1; }
+.lb-name { font-size: 14px; font-weight: 700; color: #fff; }
+.lb-level { font-size: 12px; color: #64748b; }
+.lb-xp { font-family: 'Fredoka', sans-serif; font-size: 18px; font-weight: 700; color: #a5b4fc; }
+.lb-xp-label { font-size: 11px; color: #475569; }
+
+/* ── Profile ── */
+.profile-hero { background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.15)); border: 1px solid rgba(99,102,241,0.2); border-radius: 24px; padding: 32px; text-align: center; margin-bottom: 20px; position: relative; overflow: hidden; }
+.profile-avatar-big { width: 96px; height: 96px; background: linear-gradient(135deg, #6366f1, #a855f7); border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 48px; margin: 0 auto 16px; box-shadow: 0 12px 40px rgba(99,102,241,0.4); font-family: 'Fredoka', sans-serif; font-weight: 700; color: #fff; }
+.xp-bar-wrap { height: 10px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
+.xp-bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7); border-radius: 99px; transition: width 1.5s ease; }
+.profile-stats { display: flex; justify-content: center; gap: 32px; margin-top: 20px; }
+.profile-stat-val { font-family: 'Fredoka', sans-serif; font-size: 30px; font-weight: 700; color: #fff; }
+.profile-stat-label { font-size: 12px; color: #64748b; margin-top: 2px; }
+.skill-bar-item { margin-bottom: 14px; }
+.skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.skill-bar-name { color: #94a3b8; font-size: 13px; font-weight: 600; }
+.skill-bar-pct { color: #6366f1; font-size: 13px; font-weight: 700; }
+.skill-bar-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+.skill-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #6366f1, #a855f7); transition: width 1.5s ease; }
+.profile-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.profile-badge { font-size: 28px; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 8px; border: 1px solid rgba(255,255,255,0.08); }
+
+/* ── Modal ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-card { background: #0d1526; border: 1px solid rgba(255,255,255,0.1); border-radius: 28px; padding: 32px; width: 100%; max-width: 540px; position: relative; transform: scale(0.95) translateY(20px); transition: all 0.3s; max-height: 90vh; overflow-y: auto; }
+.modal-overlay.open .modal-card { transform: scale(1) translateY(0); }
+.modal-close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #64748b; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.2s; }
+.modal-close:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+/* ── Game specific ── */
+.maze-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 16px auto; width: fit-content; }
+.maze-cell { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: all 0.15s; }
+.maze-cell.wall { background: #1e293b; }
+.maze-cell.path { background: rgba(255,255,255,0.03); }
+.maze-cell.goal { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); }
+.maze-cell.player { background: var(--brand); box-shadow: 0 4px 20px rgba(99,102,241,0.4); transform: scale(1.05); }
+.maze-controls { display: grid; grid-template-columns: repeat(3, 48px); gap: 6px; margin: 16px auto 0; width: fit-content; }
+.ctrl-btn { width: 48px; height: 48px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: #fff; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.ctrl-btn:hover { background: rgba(99,102,241,0.2); }
+.ctrl-empty { width: 48px; height: 48px; }
+.game-stats-bar { display: flex; gap: 24px; justify-content: center; margin-bottom: 12px; color: #64748b; font-size: 14px; font-weight: 600; }
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px auto; max-width: 320px; }
+.mem-card { height: 68px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 28px; transition: all 0.3s; }
+.mem-card.flipped,.mem-card.matched { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.4); }
+.mem-card.matched { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); }
+.mem-card:not(.flipped):not(.matched) span { display: none; }
+.mem-card:not(.flipped):not(.matched)::after { content: '?'; color: #475569; font-size: 22px; font-weight: 700; }
+
+/* ── Test UI ── */
+.test-progress { height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
+.test-progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7); border-radius: 99px; transition: width 0.5s ease; }
+.test-option { padding: 14px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; text-align: left; font-family: 'Nunito', sans-serif; transition: all 0.15s; margin-bottom: 8px; width: 100%; }
+.test-option:hover { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.4); }
+.test-option.selected { background: rgba(99,102,241,0.25); border-color: rgba(99,102,241,0.6); }
+.result-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.result-type-item { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 14px; text-align: center; }
+.result-type-score { font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.result-type-label { font-size: 11px; color: #64748b; }
+
+/* ── Toast ── */
+.toast-container { position: fixed; top: 24px; right: 24px; z-index: 9998; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.toast { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 14px 20px; min-width: 280px; display: flex; align-items: center; gap: 12px; animation: toastIn 0.4s ease both, toastOut 0.4s ease 3.6s both; pointer-events: all; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+.toast-icon { font-size: 22px; }
+.toast-text strong { display: block; font-size: 14px; color: #fff; font-weight: 700; margin-bottom: 2px; }
+.toast-text span { font-size: 12px; color: #64748b; }
+.toast-xp { margin-left: auto; font-family: 'Fredoka', sans-serif; font-size: 18px; font-weight: 700; color: #f59e0b; }
+
+/* ── Level Up ── */
+.levelup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9997; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.levelup-overlay.show { opacity: 1; pointer-events: all; }
+.levelup-card { text-align: center; animation: levelupPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes levelupPop { from { transform: scale(0.5) rotate(-10deg); } to { transform: scale(1) rotate(0); } }
+.levelup-emoji { font-size: 80px; animation: spin 1s ease both; }
+@keyframes spin { from { transform: rotate(-30deg); } to { transform: rotate(0); } }
+
+/* ── Radar ── */
+#radarCanvas { width: 100% !important; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) { .mini-stats { grid-template-columns: repeat(2, 1fr); } .dashboard-grid { grid-template-columns: 1fr; } .dashboard-grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .main-content { margin-left: 0; max-width: 100%; padding: 16px; } }
+
+/* ── Section Headers ── */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.section-title-big { font-family: 'Fredoka', sans-serif; font-size: 28px; font-weight: 700; color: #fff; }
+.section-subtitle { color: #64748b; font-size: 14px; margin-top: 2px; }
+.view-all-btn { font-size: 13px; font-weight: 700; color: #818cf8; background: none; border: none; cursor: pointer; font-family: 'Nunito', sans-serif; display: flex; align-items: center; gap: 4px; transition: color 0.2s; }
+.view-all-btn:hover { color: #a5b4fc; }
+  </style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Level Up Overlay -->
+<div class="levelup-overlay" id="levelupOverlay" onclick="this.classList.remove('show')">
+  <div class="levelup-card">
+    <div class="levelup-emoji">🏆</div>
+    <div style="font-family:'Fredoka',sans-serif;font-size:52px;font-weight:700;color:#fff;margin:8px 0" id="levelupNum">5</div>
+    <div style="font-size:22px;color:#a5b4fc;font-weight:700;margin-bottom:8px">YANGI DARAJA!</div>
+    <div style="color:#64748b;font-size:15px;margin-bottom:24px">Tabriklaymiz! Siz yangi darajaga yetdingiz!</div>
+    <button onclick="document.getElementById('levelupOverlay').classList.remove('show')" style="background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:700;font-size:16px;padding:14px 32px;border-radius:16px;border:none;cursor:pointer;font-family:'Nunito',sans-serif">
+      Davom etish 🚀
+    </button>
+  </div>
+</div>
+
+<div class="app-layout" id="dashContent">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" style="display:flex;align-items:center;gap:10px">
+      <div class="logo-icon">🚀</div>
+      <span class="logo-text font-display">PROFESSION<span>:NEXT</span></span>
+    </div>
+
+    <div class="nav-section-label">Asosiy</div>
+    <nav>
+      <button class="nav-item active" data-section="dashboard"><span class="nav-icon">🏠</span> Dashboard</button>
+      <button class="nav-item" data-section="games"><span class="nav-icon">🎮</span> O'yinlar <span class="nav-badge js-game-badge">4</span></button>
+      <button class="nav-item" data-section="professions"><span class="nav-icon">🌍</span> Kasblar</button>
+    </nav>
+    <div class="nav-section-label" style="margin-top:8px">Rivojlanish</div>
+    <nav>
+      <button class="nav-item" data-section="tests"><span class="nav-icon">🧪</span> Testlar</button>
+      <button class="nav-item" data-section="achievements"><span class="nav-icon">🏅</span> Yutuqlar</button>
+      <button class="nav-item" data-section="leaderboard"><span class="nav-icon">🏆</span> Liderlar</button>
+    </nav>
+    <div class="nav-section-label" style="margin-top:8px">Profil</div>
+    <nav>
+      <button class="nav-item" data-section="profile"><span class="nav-icon">👤</span> Mening Profilim</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-chip">
+        <div class="avatar js-avatar-letter">A</div>
+        <div>
+          <div class="user-name js-user-fullname">Ali Karimov</div>
+          <div class="user-level js-user-level">Daraja 1</div>
+        </div>
+      </div>
+      <div style="padding:8px 12px;background:rgba(99,102,241,0.08);border-radius:12px;border:1px solid rgba(99,102,241,0.15);margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:11px;color:#6366f1;font-weight:700">XP</span>
+          <span class="js-xp-disp" style="font-size:11px;color:#6366f1;font-weight:700">0 / 500</span>
+        </div>
+        <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden">
+          <div class="js-xp-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:99px;transition:width 0.8s ease"></div>
+        </div>
+      </div>
+      <button id="logoutBtn" style="width:100%;padding:10px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15);border-radius:12px;color:#f87171;font-size:13px;font-weight:600;cursor:pointer;font-family:'Nunito',sans-serif;transition:background 0.2s" onmouseover="this.style.background='rgba(239,68,68,0.15)'" onmouseout="this.style.background='rgba(239,68,68,0.08)'">
+        🚪 Chiqish
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page-section active" id="section-dashboard">
+      <div class="hero-banner">
+        <div class="hero-banner-emoji">🚀</div>
+        <div class="hero-banner-subtitle js-greeting">Xayrli kun!</div>
+        <div class="hero-banner-title font-display">Kelajak kasbingni top!</div>
+        <div class="hero-banner-desc">Bugun o'yinlar o'yna, testlarni topshir va kasblar haqida bilib ol!</div>
+        <div class="hero-banner-actions">
+          <div class="streak-chip">🔥 <span class="js-streak">0 kun streak!</span></div>
+          <button class="banner-btn" onclick="goSection('games')">O'yin boshlash →</button>
+          <button class="banner-btn" onclick="goSection('tests')" style="background:rgba(255,255,255,0.15);color:#fff;border:none">🧪 Test topshirish</button>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-card" style="background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(168,85,247,0.12))">
+          <div class="mini-icon">⚡</div>
+          <div class="mini-val js-user-xp">0</div>
+          <div class="mini-label">Jami XP</div>
+        </div>
+        <div class="mini-card" style="background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(249,115,22,0.12))">
+          <div class="mini-icon">🏆</div>
+          <div class="mini-val js-ach-count">0</div>
+          <div class="mini-label">Yutuq</div>
+        </div>
+        <div class="mini-card" style="background:linear-gradient(135deg,rgba(168,85,247,0.12),rgba(139,92,246,0.12))">
+          <div class="mini-icon">🎮</div>
+          <div class="mini-val js-games-count">0</div>
+          <div class="mini-label">O'yin bajarildi</div>
+        </div>
+        <div class="mini-card" style="background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(20,184,166,0.12))">
+          <div class="mini-icon">💼</div>
+          <div class="mini-val js-prof-count">0</div>
+          <div class="mini-label">Kasb o'rganildi</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-title">Qobiliyatlar Xaritasi</div>
+          <div class="card-sub">O'yinlar va testlar asosida AI tahlili</div>
+          <canvas id="radarCanvas" width="400" height="240"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-title">Sizga Mos Kasblar</div>
+          <div id="prof-matches"></div>
+          <button onclick="goSection('professions')" style="color:#818cf8;font-size:13px;font-weight:700;background:none;border:none;cursor:pointer;margin-top:8px;font-family:'Nunito',sans-serif">📈 Barchasini ko'rish →</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+            <div>
+              <div class="card-title" style="margin-bottom:0">Bugungi Vazifalar</div>
+              <div class="card-sub" style="margin-bottom:0">Har birini bajaring va XP oling</div>
+            </div>
+            <span style="color:#475569;font-size:13px;font-weight:700" id="task-count">0/5 bajarildi</span>
+          </div>
+          <div id="task-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">So'nggi Faoliyat</div>
+          <div class="card-sub">Oxirgi harakatlaringiz</div>
+          <div id="activity-feed"></div>
+        </div>
+      </div>
+
+      <!-- Weekly progress chart -->
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div>
+            <div class="card-title" style="margin-bottom:0">Haftalik Faollik</div>
+            <div class="card-sub" style="margin-bottom:0">Oxirgi 7 kun XP statistikasi</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;color:#10b981">+<span id="weeklyTotal">0</span> XP bu hafta</span>
+        </div>
+        <canvas id="weeklyChart" width="700" height="120"></canvas>
+      </div>
+    </div>
+
+    <!-- ── GAMES ── -->
+    <div class="page-section" id="section-games">
+      <div class="section-header">
+        <div>
+          <div class="section-title-big">O'yinlar 🎮</div>
+          <div class="section-subtitle">O'yin orqali qobiliyatlaringizni kashf eting va XP yig'ing</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#64748b">Jami: <span id="gamesCompletedCount">0</span>/8 bajarildi</div>
+      </div>
+      <div class="games-grid" id="games-grid"></div>
+    </div>
+
+    <!-- ── PROFESSIONS ── -->
+    <div class="page-section" id="section-professions">
+      <div class="section-header">
+        <div>
+          <div class="section-title-big">Kasblar Dunyosi 🌍</div>
+          <div class="section-subtitle">Moslik foizi sizning qobiliyatlaringizga asoslangan</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#64748b"><span class="js-prof-count">0</span> ta kasb o'rganildi</div>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="profSearch" placeholder="Kasb, soha yoki kalit so'z..." />
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-field="Barchasi">Barchasi</button>
+        <button class="filter-btn" data-field="IT & Texnologiya">💻 IT</button>
+        <button class="filter-btn" data-field="Muhandislik">⚙️ Muhandislik</button>
+        <button class="filter-btn" data-field="Tibbiyot">🩺 Tibbiyot</button>
+        <button class="filter-btn" data-field="San'at & Dizayn">🎨 Dizayn</button>
+        <button class="filter-btn" data-field="Ilm-fan">🔬 Ilm</button>
+        <button class="filter-btn" data-field="Biznes">💼 Biznes</button>
+        <button class="filter-btn" data-field="Ta'lim">📚 Ta'lim</button>
+        <button class="filter-btn" data-field="Huquq">⚖️ Huquq</button>
+        <button class="filter-btn" data-field="Iqtisod">📊 Iqtisod</button>
+      </div>
+      <div class="professions-grid" id="prof-grid"></div>
+    </div>
+
+    <!-- ── TESTS ── -->
+    <div class="page-section" id="section-tests">
+      <div class="section-header">
+        <div>
+          <div class="section-title-big">Testlar 🧪</div>
+          <div class="section-subtitle">Shaxsiyatingizni va intellektingizni chuqur tahlil qiling</div>
+        </div>
+      </div>
+      <div class="test-grid" id="test-grid"></div>
+    </div>
+
+    <!-- ── ACHIEVEMENTS ── -->
+    <div class="page-section" id="section-achievements">
+      <div class="section-header">
+        <div>
+          <div class="section-title-big">Yutuqlar 🏅</div>
+          <div class="section-subtitle">Harakatlaringiz uchun mukofotlar</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#f59e0b"><span id="achUnlockedCount">0</span>/<span id="achTotalCount">0</span> ochildi</div>
+      </div>
+      <div class="achievements-grid" id="achievements-grid"></div>
+    </div>
+
+    <!-- ── LEADERBOARD ── -->
+    <div class="page-section" id="section-leaderboard">
+      <div class="section-header">
+        <div>
+          <div class="section-title-big">Liderlar Taxtasi 🏆</div>
+          <div class="section-subtitle">Eng faol foydalanuvchilar reytingi</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-title">Haftaning Liderlari</div>
+          <div class="card-sub">Oxirgi 7 kun XP reytingi</div>
+          <div class="leaderboard-list" id="leaderboard-weekly"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Umumiy Reyting</div>
+          <div class="card-sub">Barcha vaqt uchun</div>
+          <div class="leaderboard-list" id="leaderboard-all"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div class="page-section" id="section-profile">
+      <div class="section-header">
+        <div>
+          <div class="section-title-big">Mening Profilim 👤</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:5fr 4fr;gap:20px">
+        <div>
+          <div id="profile-hero-section"></div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-title">Qobiliyatlar</div>
+            <div style="margin-top:16px" id="skills-bars"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">XP Progress</div>
+            <div style="color:#64748b;font-size:13px;margin-bottom:16px" id="xp-progress-label"></div>
+            <div class="xp-bar-wrap"><div class="xp-bar-fill js-profile-xp-bar" style="width:0%"></div></div>
+            <div style="color:#64748b;font-size:12px;text-align:right;margin-top:4px" id="xp-num"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-title">Ochilgan Yutuqlar</div>
+            <div class="profile-badges" id="profile-badges-display"></div>
+            <button onclick="goSection('achievements')" style="margin-top:16px;font-size:13px;font-weight:700;color:#818cf8;background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif">Barchasini ko'rish →</button>
+          </div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-title">O'yinlar Statistikasi</div>
+            <div id="games-stats-profile" style="margin-top:16px"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Testlar Natijalari</div>
+            <div id="tests-results-profile" style="margin-top:16px;color:#64748b;font-size:14px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Game Modal -->
+<div class="modal-overlay" id="gameModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeGame()">✕</button>
+    <h2 class="font-display" id="modalTitle" style="font-size:22px;font-weight:700;color:#fff;margin-bottom:20px"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Profession Modal -->
+<div class="modal-overlay" id="profModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeProfModal()">✕</button>
+    <h2 class="font-display" id="profModalTitle" style="font-size:22px;font-weight:700;color:#fff;margin-bottom:20px"></h2>
+    <div id="profModalBody"></div>
+  </div>
+</div>
+
+<!-- Test Modal -->
+<div class="modal-overlay" id="testModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeTestModal()">✕</button>
+    <h2 class="font-display" id="testModalTitle" style="font-size:22px;font-weight:700;color:#fff;margin-bottom:8px"></h2>
+    <div id="testModalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── Store ──────────────────────────────────────────────────────────────────────
+const Store = {
+  getUser: () => JSON.parse(localStorage.getItem('pn_user') || 'null'),
+  setUser: (u) => localStorage.setItem('pn_user', JSON.stringify(u)),
+  clearUser: () => localStorage.removeItem('pn_user'),
+  createUser(name, email, role, age) {
+    return { id: Math.random().toString(36).slice(2), name, email, role, age: age||null, xp:0, level:1, streak:0, completedGames:[], viewedProfessions:[], completedTests:{}, skillProfile:{logical:50,creative:50,spatial:50,verbal:50,mathematical:50,social:50,emotional:50,leadership:50}, activities:[], joinedAt: new Date().toISOString() };
+  },
+  updateXP(amount) {
+    const u = this.getUser(); if (!u) return;
+    const prevLevel = u.level;
+    u.xp += amount;
+    u.level = Math.floor(u.xp / 500) + 1;
+    this.setUser(u);
+    if (u.level > prevLevel) showLevelUp(u.level);
+    updateSidebarXP(u);
+    return u;
+  },
+  completeGame(gameId, deltas) {
+    const u = this.getUser(); if (!u) return;
+    const isNew = !u.completedGames.includes(gameId);
+    if (isNew) u.completedGames.push(gameId);
+    const alpha = 0.18;
+    Object.keys(deltas).forEach(k => { u.skillProfile[k] = Math.min(100, Math.max(0, u.skillProfile[k]*(1-alpha) + deltas[k]*alpha)); });
+    const g = GAMES.find(x=>x.id===gameId);
+    u.activities.unshift({ type:'game', text:`${g?.emoji||'🎮'} <strong>${g?.title||gameId}</strong> o'yinini bajardingiz`, time: new Date().toISOString() });
+    if (u.activities.length > 20) u.activities = u.activities.slice(0,20);
+    this.setUser(u);
+    checkAchievements(u);
+    return u;
+  },
+  viewProfession(id) {
+    const u = this.getUser(); if (!u) return;
+    if (!u.viewedProfessions.includes(id)) { u.viewedProfessions.push(id); }
+    const p = PROFESSIONS.find(x=>x.id===id);
+    if (p) { u.activities.unshift({ type:'prof', text:`💼 <strong>${p.name}</strong> kasbi bilan tanishdingiz`, time: new Date().toISOString() }); if (u.activities.length > 20) u.activities = u.activities.slice(0,20); }
+    this.setUser(u);
+    checkAchievements(u);
+  },
+  saveTestResult(testId, result) {
+    const u = this.getUser(); if (!u) return;
+    u.completedTests = u.completedTests || {};
+    u.completedTests[testId] = result;
+    u.activities.unshift({ type:'test', text:`🧪 <strong>${testId}</strong> testini topshirdingiz`, time: new Date().toISOString() });
+    if (u.activities.length > 20) u.activities = u.activities.slice(0,20);
+    this.setUser(u);
+    checkAchievements(u);
+    return u;
+  }
+};
+
+// ── Data ──────────────────────────────────────────────────────────────────────
+const GAMES = [
+  { id:'maze', emoji:'🧩', title:'Labirint', desc:'Mantiqiy fikrlash va fazoviy yo\'nalish qobiliyatingizni sinab ko\'ring.', xp:80, tags:['Mantiq','Fazoviy'], skills:{logical:80,spatial:90}, difficulty:'medium' },
+  { id:'memory', emoji:'🧠', title:'Xotira', desc:'Mos juftliklarni topib, eslab qolish qobiliyatingizni rivojlantiring.', xp:60, tags:['Xotira','Diqqat'], skills:{mathematical:70,logical:65}, difficulty:'easy' },
+  { id:'colors', emoji:'🎨', title:'Ranglar', desc:'Rang uyg\'unligi va kreativlikni baholash uchun dizayn vazifasi.', xp:70, tags:['Ijodkorlik','Dizayn'], skills:{creative:90,spatial:70}, difficulty:'easy' },
+  { id:'quiz', emoji:'❓', title:'Kasb Quiz', desc:'Qiziqishlaringizga asoslangan tezkor savol-javob o\'yini.', xp:50, tags:['Kasb','Tahlil'], skills:{verbal:70,social:65}, difficulty:'easy' },
+  { id:'math', emoji:'🔢', title:'Matematik Sprint', desc:'30 soniyada iloji boricha ko\'proq matematik masalalarni yeching!', xp:90, tags:['Matematik','Tezlik'], skills:{mathematical:95,logical:70}, difficulty:'hard' },
+  { id:'word', emoji:'📝', title:'So\'z Topish', desc:'Aralashtirilgan harflardan to\'g\'ri so\'zni toping!', xp:75, tags:['Til','Mantiq'], skills:{verbal:90,logical:60}, difficulty:'medium' },
+  { id:'pattern', emoji:'🔷', title:'Naqsh Topish', desc:'Naqshning keyingi elementini toping va mantiqiy fikrlashni isbotlang!', xp:85, tags:['Mantiq','Fazoviy'], skills:{logical:85,spatial:80,mathematical:70}, difficulty:'hard' },
+  { id:'reaction', emoji:'⚡', title:'Tezkor Reflex', desc:'Ekranda paydo bo\'ladigan nishonlarni tezda bosing! Refleks tezligingizni o\'lchaydi.', xp:65, tags:['Tezlik','Diqqat'], skills:{spatial:60,logical:55}, difficulty:'medium' },
+];
+
+const PROFESSIONS = [
+  { id:'dev', icon:'💻', name:'Dasturchi', field:'IT & Texnologiya', match_skills:['logical','mathematical'], tags:['Kod','Web','Mobile'], desc:'Mobil ilovalar, veb-saytlar va dasturlar yaratadi.', salary:'$50K–$150K', years:'3–4 yil', uni:'Kompyuter fanlari' },
+  { id:'designer', icon:'🎨', name:'UX/UI Dizayner', field:"San'at & Dizayn", match_skills:['creative','spatial'], tags:['Dizayn','UI','Kreativ'], desc:'Foydalanuvchilar uchun qulay interfeys loyihalaydi.', salary:'$40K–$120K', years:'2–3 yil', uni:'Dizayn / Grafika' },
+  { id:'doctor', icon:'🩺', name:'Shifokor', field:'Tibbiyot', match_skills:['logical','social'], tags:['Tibbiyot','Biologiya'], desc:'Bemorlarni davolaydi, kasalliklarni tashxislaydi.', salary:'$80K–$200K', years:'6–8 yil', uni:'Tibbiyot akademiyasi' },
+  { id:'engineer', icon:'⚙️', name:'Muhandis', field:'Muhandislik', match_skills:['logical','spatial','mathematical'], tags:['Muhandislik','Texnika'], desc:'Qurilish yoki elektr tizimlari loyihalaydi.', salary:'$55K–$130K', years:'4–5 yil', uni:'Texnika universiteti' },
+  { id:'scientist', icon:'🧬', name:'Olim', field:'Ilm-fan', match_skills:['logical','mathematical'], tags:['Ilm','Tadqiqot'], desc:'Yangi kashfiyotlar qilish uchun tadqiqot o\'tkazadi.', salary:'$45K–$120K', years:'5–8 yil', uni:'Fan universiteti' },
+  { id:'teacher', icon:'👩‍🏫', name:"O'qituvchi", field:"Ta'lim", match_skills:['verbal','social'], tags:["Ta'lim",'Muloqot'], desc:"Bilim va ko'nikmalarni boshqalarga o'rgatadi.", salary:'$30K–$70K', years:'4–5 yil', uni:'Pedagogika' },
+  { id:'pilot', icon:'✈️', name:'Pilot', field:'Transport', match_skills:['spatial','logical'], tags:['Uchish','Transport'], desc:'Samolyot boshqaradi, yo\'lovchilarni yetkazib beradi.', salary:'$60K–$200K', years:'3–5 yil', uni:'Aviatsiya akademiyasi' },
+  { id:'architect', icon:'🏗️', name:'Arxitektor', field:'Muhandislik', match_skills:['spatial','creative'], tags:['Bino','Dizayn'], desc:'Binolar va shaharlar loyihalaydi.', salary:'$50K–$130K', years:'5–6 yil', uni:'Arxitektura' },
+  { id:'psychologist', icon:'🧘', name:'Psixolog', field:'Ijtimoiy', match_skills:['social','emotional'], tags:['Psixologiya','Yordam'], desc:"Odamlarning ruhiy muammolarini hal qilishiga yordam beradi.", salary:'$40K–$100K', years:'5–6 yil', uni:'Psixologiya' },
+  { id:'entrepreneur', icon:'💼', name:'Tadbirkor', field:'Biznes', match_skills:['leadership','social'], tags:['Biznes','Startup'], desc:"O'z g'oyasini amalga oshiradi, jamoa tuzadi.", salary:'$0–$1M+', years:'—', uni:'Biznes boshqaruvi' },
+  { id:'musician', icon:'🎵', name:'Musiqachi', field:"San'at & Dizayn", match_skills:['creative','emotional'], tags:["Musiqa","San'at"], desc:"Musiqa yaratadi va ijro etadi.", salary:'$20K–$500K', years:'5–10 yil', uni:'Konservatoriya' },
+  { id:'astronaut', icon:'🚀', name:'Kosmonavt', field:'Ilm-fan', match_skills:['logical','spatial','mathematical'], tags:['Kosmos','Ilm'], desc:"Kosmosni o'rganadi, missiyalarni bajaradi.", salary:'$66K–$161K', years:'10+ yil', uni:'Fizika / Muhandislik' },
+  { id:'lawyer', icon:'⚖️', name:'Yurist', field:'Huquq', match_skills:['verbal','logical'], tags:['Huquq','Tahlil'], desc:'Qonuniy masalalarda odamlarga yordam beradi va huquqlarini himoya qiladi.', salary:'$50K–$200K', years:'5–6 yil', uni:'Huquq fakulteti' },
+  { id:'economist', icon:'📊', name:'Iqtisodchi', field:'Iqtisod', match_skills:['mathematical','logical'], tags:['Iqtisod','Moliya'], desc:'Iqtisodiy tahlillar qiladi va moliyaviy maslahat beradi.', salary:'$45K–$130K', years:'4–5 yil', uni:'Iqtisodiyot' },
+  { id:'chef', icon:'👨‍🍳', name:'Oshpaz', field:"San'at & Dizayn", match_skills:['creative','social'], tags:['Ovqat',"San'at"], desc:'Mazali taomlar tayyorlaydi, menyu yaratadi.', salary:'$25K–$100K', years:'2–4 yil', uni:'Kulinariya' },
+  { id:'journalist', icon:'📰', name:'Jurnalist', field:"Ta'lim", match_skills:['verbal','social'], tags:['Media','Yozish'], desc:'Yangiliklar yig\'adi, maqolalar va reportajlar tayyorlaydi.', salary:'$30K–$90K', years:'4 yil', uni:'Jurnalistika' },
+  { id:'biologist', icon:'🌿', name:'Biolog', field:'Ilm-fan', match_skills:['logical','mathematical'], tags:['Biologiya','Tabiat'], desc:'Tirik organizmlarni o\'rganadi va tadqiqot qiladi.', salary:'$40K–$100K', years:'5–6 yil', uni:'Biologiya' },
+  { id:'animator', icon:'🎬', name:'Animatsiyachi', field:"San'at & Dizayn", match_skills:['creative','spatial'], tags:['Animatsiya','3D'], desc:'2D va 3D animatsiyalar, filmlar va o\'yinlar uchun grafika yaratadi.', salary:'$35K–$120K', years:'3–4 yil', uni:'Animatsiya dizayn' },
+  { id:'dataScientist', icon:'🤖', name:'Data Scientist', field:'IT & Texnologiya', match_skills:['mathematical','logical'], tags:['AI','Ma\'lumot'], desc:'Katta ma\'lumotlarni tahlil qiladi, AI modellar yaratadi.', salary:'$70K–$180K', years:'4–5 yil', uni:'Kompyuter fanlari / Matematika' },
+  { id:'socialWorker', icon:'🤝', name:'Ijtimoiy Xodim', field:'Ijtimoiy', match_skills:['social','emotional','verbal'], tags:['Yordam','Jamiyat'], desc:'Muhtoj odamlarga va oilalarga ijtimoiy yordam ko\'rsatadi.', salary:'$25K–$60K', years:'4 yil', uni:'Ijtimoiy ish' },
+];
+
+const TESTS = [
+  {
+    id:'holland', emoji:'🎯', title:'Holland Kasb Testi', desc:'Sizning kasb qiziqishlaringizni 6 ta Holland turiga ko\'ra aniqlaydi: Realistic, Investigative, Artistic, Social, Enterprising, Conventional.',
+    duration:'5-7 daqiqa', questions:18, xp:150, color:'rgba(99,102,241,0.15)',
+    questions_data:[
+      {q:'Texnik qurilmalar va mashinalarni sozlashni yoqtirasizmi?', type:'R'},
+      {q:'Muammolarni tahlil qilib, ilmiy usulda yechishni yoqtirasizmi?', type:'I'},
+      {q:'Rasm chizish, musiqa yoki ijodiy faoliyat sizga yoqadimi?', type:'A'},
+      {q:'Odamlarga yordam berish va ularni o\'qitishni yoqtirasizmi?', type:'S'},
+      {q:'Odamlarni boshqarish va loyihalarni rejalashtirish sizga yoqadimi?', type:'E'},
+      {q:'Ma\'lumotlarni tartibga solish va hujjatlar yuritishni yoqtirasizmi?', type:'C'},
+      {q:'Mexanik yoki elektr jihozlar bilan ishlash qiziqarlimi?', type:'R'},
+      {q:'Yangi narsalarni kashf etish va tadqiqot o\'tkazish yoqadimi?', type:'I'},
+      {q:'Teatr, kino yoki adabiyot bilan shug\'ullanish xohishingizbor?', type:'A'},
+      {q:'Jamoa bilan hamkorlik qilib ish qilishni yoqtirasizmi?', type:'S'},
+      {q:'Yangi biznes g\'oyalari o\'ylab topish yoqadimi?', type:'E'},
+      {q:'Hisoblar, spreadsheetlar va ro\'yxatlar bilan ishlash qiziqarli?', type:'C'},
+      {q:'Tabiat va tashqi muhitda ishlash yoqadimi?', type:'R'},
+      {q:'Kompleks muammolarni mantiq bilan yechish yoqadimi?', type:'I'},
+      {q:'Ijodiy yozish yoki she\'r yozish qiziqarlimi?', type:'A'},
+      {q:'Yoshlarga va bolalarga o\'rgatish yoqadimi?', type:'S'},
+      {q:'Risk olish va yangi vaziyatlarda qaror qabul qilish yoqadimi?', type:'E'},
+      {q:'Ish tartibini va qoidalarni aniq bajarish muhimmi siz uchun?', type:'C'},
+    ],
+    types:{R:'Realistik',I:'Tadqiqotchi',A:'Ijodkor',S:'Ijtimoiy',E:'Tadbirkor',C:'Konventsional'},
+    typeDesc:{
+      R:'Amaliy, jismoniy va texnik ishlarni yoqtirasiz.',
+      I:'Intellektual tadqiqot va tahlilni yoqtirasiz.',
+      A:'Ijodiy va badiiy faoliyatni sevib qilasiz.',
+      S:'Odamlar bilan ishlash va yordam berishni yoqtirasiz.',
+      E:'Rahbarlik qilish va ta\'sir o\'tkazishni yoqtirasiz.',
+      C:'Tartib va aniqlikni yoqtirasiz.'
+    }
+  },
+  {
+    id:'gardner', emoji:'🧩', title:'Gardner Ko\'p Intellekt', desc:'Howard Gardner\'ning 8 ta intellekt turiga ko\'ra kuchli tomonlaringizni aniqlaydi.',
+    duration:'6-8 daqiqa', questions:16, xp:150, color:'rgba(16,185,129,0.12)',
+    questions_data:[
+      {q:'Yangi musiqani oson o\'rganib, yod olasizmi?', type:'musical'},
+      {q:'Harakatlanuvchi o\'yinlar va sport sizga yoqadimi?', type:'bodily'},
+      {q:'Matematika va mantiq masalalarini yechish qiziqarli?', type:'logical'},
+      {q:'Yangi tillarni tez o\'rganasizmi?', type:'linguistic'},
+      {q:'Xarita va diagrammalardan foydalanish osonmi?', type:'spatial'},
+      {q:'O\'z hissiyotlaringizni yaxshi tushunasizmi?', type:'intrapersonal'},
+      {q:'Boshqalarning his-tuyg\'ularini sezasizmi?', type:'interpersonal'},
+      {q:'O\'simliklar va hayvonlar haqida qiziquvchanmisiz?', type:'naturalist'},
+      {q:'Musiqa tinglashni yoqtirasiz va ritmni his qilasizmi?', type:'musical'},
+      {q:'Qo\'l ishlar va hunarmandchilik yoqadimi?', type:'bodily'},
+      {q:'Ilmiy tajribalar va eksperimentlar qiziqarlimi?', type:'logical'},
+      {q:'Kitob o\'qish va yozish yoqadimi?', type:'linguistic'},
+      {q:'Dizayn va rasm chizishda qobiliyatingiz bormi?', type:'spatial'},
+      {q:'O\'z maqsadlaringizni aniq bilasizmi?', type:'intrapersonal'},
+      {q:'Do\'stlaringiz muammolari bilan siz bilan baham ko\'rishadi?', type:'interpersonal'},
+      {q:'Tabiat va ekologiya sizni qiziqtiradimi?', type:'naturalist'},
+    ],
+    types:{musical:'Musiqa',bodily:'Jismoniy',logical:'Mantiqiy',linguistic:'Lingvistik',spatial:'Fazoviy',intrapersonal:'Intropersonal',interpersonal:'Interpersonal',naturalist:'Naturalist'},
+    typeDesc:{
+      musical:'Musiqa va ritm sizning kuchli tomoningiz.',
+      bodily:'Harakat va sport orqali o\'rganing.',
+      logical:'Raqamlar va mantiqiy fikrlash sizning ustunligingiz.',
+      linguistic:'So\'zlar va til — sizning asosiy qurolizgiz.',
+      spatial:'Ko\'rish va fazoviy fikrlash sizga xos.',
+      intrapersonal:'O\'z-o\'zingizni yaxshi tushunasiz.',
+      interpersonal:'Odamlar bilan ishlash — sizning kuchingiz.',
+      naturalist:'Tabiat va tirik dunyo sizni ilhomlantiradi.'
+    }
+  }
+];
+
+const ACHIEVEMENTS = [
+  { id:'first_game', icon:'🎮', name:'Birinchi O\'yin', desc:'Birinchi o\'yinni bajaring', xp:50, check: u => u.completedGames.length >= 1 },
+  { id:'maze_master', icon:'🧩', name:'Labirint Ustasi', desc:'Labirint o\'yinini bajaring', xp:30, check: u => u.completedGames.includes('maze') },
+  { id:'memory_pro', icon:'🧠', name:'Xotira Chempioni', desc:'Xotira o\'yinini bajaring', xp:30, check: u => u.completedGames.includes('memory') },
+  { id:'color_artist', icon:'🎨', name:'Rang Ustasi', desc:'Ranglar o\'yinini bajaring', xp:30, check: u => u.completedGames.includes('colors') },
+  { id:'math_wizard', icon:'🔢', name:'Matematik Dahosi', desc:'Matematik Sprint o\'yinini bajaring', xp:50, check: u => u.completedGames.includes('math') },
+  { id:'word_smith', icon:'📝', name:'So\'z Ustasi', desc:'So\'z Topish o\'yinini bajaring', xp:40, check: u => u.completedGames.includes('word') },
+  { id:'all_games', icon:'🏅', name:'Barcha O\'yinlar', desc:'Barcha 8 ta o\'yinni bajaring', xp:200, check: u => GAMES.every(g => u.completedGames.includes(g.id)) },
+  { id:'prof_explorer', icon:'🌍', name:'Kasb Tadqiqotchisi', desc:'5 ta kasb o\'rganing', xp:60, check: u => u.viewedProfessions.length >= 5 },
+  { id:'prof_master', icon:'🌟', name:'Kasb Mutaxassisi', desc:'15 ta kasb o\'rganing', xp:120, check: u => u.viewedProfessions.length >= 15 },
+  { id:'streak_3', icon:'🔥', name:'3 Kunlik Streak', desc:'3 kun ketma-ket kiring', xp:75, check: u => u.streak >= 3 },
+  { id:'xp_500', icon:'⚡', name:'XP Kalit', desc:'500 XP yig\'ing', xp:50, check: u => u.xp >= 500 },
+  { id:'xp_2000', icon:'💎', name:'XP Olmosi', desc:'2000 XP yig\'ing', xp:100, check: u => u.xp >= 2000 },
+  { id:'level_5', icon:'🚀', name:'5-Daraja', desc:'5-darajaga yeting', xp:100, check: u => u.level >= 5 },
+  { id:'holland_test', icon:'🎯', name:'Holland Testi', desc:'Holland testini topshiring', xp:80, check: u => !!(u.completedTests&&u.completedTests.holland) },
+  { id:'gardner_test', icon:'🧩', name:'Gardner Testi', desc:'Gardner testini topshiring', xp:80, check: u => !!(u.completedTests&&u.completedTests.gardner) },
+  { id:'both_tests', icon:'🧬', name:'Test Fanboist', desc:'Ikkala testni ham topshiring', xp:150, check: u => !!(u.completedTests&&u.completedTests.holland&&u.completedTests.gardner) },
+  { id:'quiz_master', icon:'❓', name:'Quiz Chempioni', desc:'Quiz o\'yinini bajaring', xp:30, check: u => u.completedGames.includes('quiz') },
+  { id:'early_bird', icon:'🌅', name:'Erta Qush', desc:'Ertalab kirgan', xp:25, check: u => { const h = new Date().getHours(); return h >= 5 && h <= 9; } },
+];
+
+const LEADERBOARD_DATA = [
+  { name:'Sardor Yusupov', letter:'S', level:12, xp_week:1840, xp_all:6200 },
+  { name:'Malika Raximova', letter:'M', level:10, xp_week:1650, xp_all:5100 },
+  { name:'Jasur To\'rayev', letter:'J', level:9, xp_week:1420, xp_all:4600 },
+  { name:'Nilufar Ahmadova', letter:'N', level:8, xp_week:1280, xp_all:3900 },
+  { name:'Bobur Karimov', letter:'B', level:7, xp_week:1100, xp_all:3200 },
+  { name:'Zulfiya Tosheva', letter:'Z', level:7, xp_week:980, xp_all:2980 },
+  { name:'Azizbek Umarov', letter:'A', level:6, xp_week:840, xp_all:2400 },
+  { name:'Kamola Yodgorova', letter:'K', level:5, xp_week:720, xp_all:1800 },
+  { name:'Sherzod Isoqov', letter:'Sh', level:5, xp_week:600, xp_all:1500 },
+];
+
+function getProfessionMatches(skills) {
+  return PROFESSIONS.map(p => {
+    const matchScore = p.match_skills.reduce((s, k) => s + (skills[k] || 50), 0) / p.match_skills.length;
+    return { ...p, match: Math.round(matchScore) };
+  }).sort((a, b) => b.match - a.match);
+}
+
+// ── Utilities ──────────────────────────────────────────────────────────────────
+function redirect(url) { window.location.href = url; }
+function requireAuth() { const u = Store.getUser(); if (!u) { redirect('login.html'); return null; } return u; }
+function goSection(name) { const btn = document.querySelector(`.nav-item[data-section="${name}"]`); if (btn) btn.click(); }
+
+function showToast(title, subtitle, xp = null, icon = '⚡') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-text"><strong>${title}</strong><span>${subtitle}</span></div>${xp ? `<div class="toast-xp">+${xp} XP</div>` : ''}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+function showLevelUp(level) {
+  document.getElementById('levelupNum').textContent = level;
+  document.getElementById('levelupOverlay').classList.add('show');
+}
+
+function updateSidebarXP(user) {
+  const pct = ((user.xp % 500) / 500 * 100).toFixed(1);
+  document.querySelectorAll('.js-xp-bar').forEach(el => el.style.width = pct + '%');
+  document.querySelectorAll('.js-xp-disp').forEach(el => el.textContent = `${user.xp % 500} / 500`);
+}
+
+function checkAchievements(user) {
+  const prevUnlocked = JSON.parse(localStorage.getItem('pn_unlocked') || '[]');
+  const newlyUnlocked = ACHIEVEMENTS.filter(a => !prevUnlocked.includes(a.id) && a.check(user));
+  newlyUnlocked.forEach(a => {
+    prevUnlocked.push(a.id);
+    showToast('Yangi yutuq!', a.name, a.xp, a.icon);
+    const u2 = Store.updateXP(a.xp);
+    updateAllCounts(u2);
+  });
+  localStorage.setItem('pn_unlocked', JSON.stringify(prevUnlocked));
+}
+
+function getUnlockedAchievements(user) {
+  return ACHIEVEMENTS.filter(a => a.check(user));
+}
+
+function updateAllCounts(user) {
+  if (!user) return;
+  document.querySelectorAll('.js-user-fullname').forEach(el => el.textContent = user.name);
+  document.querySelectorAll('.js-user-level').forEach(el => el.textContent = 'Daraja ' + user.level);
+  document.querySelectorAll('.js-user-xp').forEach(el => el.textContent = user.xp);
+  document.querySelectorAll('.js-games-count').forEach(el => el.textContent = user.completedGames.length);
+  document.querySelectorAll('.js-prof-count').forEach(el => el.textContent = user.viewedProfessions.length);
+  document.querySelectorAll('.js-avatar-letter').forEach(el => el.textContent = user.name[0]);
+  const unlocked = getUnlockedAchievements(user);
+  document.querySelectorAll('.js-ach-count').forEach(el => el.textContent = unlocked.length);
+  const gameCount = GAMES.filter(g => user.completedGames.includes(g.id)).length;
+  document.querySelectorAll('#gamesCompletedCount').forEach(el => el.textContent = gameCount);
+  const badges = GAMES.filter(g => !user.completedGames.includes(g.id)).length;
+  document.querySelectorAll('.js-game-badge').forEach(el => { el.textContent = badges; el.style.display = badges ? '' : 'none'; });
+  updateSidebarXP(user);
+}
+
+// ── INIT DASHBOARD ────────────────────────────────────────────────────────────
+function initDashboard() {
+  if (!document.getElementById('dashContent')) return;
+  const user = requireAuth();
+  if (!user) return;
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Xayrli tong' : hour < 18 ? 'Xayrli kun' : 'Xayrli kech';
+  document.querySelectorAll('.js-greeting').forEach(el => el.textContent = greeting + ', ' + user.name.split(' ')[0] + '!');
+  document.querySelectorAll('.js-streak').forEach(el => el.textContent = user.streak + ' kun streak!');
+  updateAllCounts(user);
+
+  // Navigation
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.section;
+      if (!target) return;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const section = document.getElementById('section-' + target);
+      if (section) {
+        section.classList.add('active');
+        const u = Store.getUser();
+        if (target === 'dashboard') renderDashboardSection(u);
+        if (target === 'games') renderGames(u);
+        if (target === 'professions') renderProfessions(u);
+        if (target === 'tests') renderTests(u);
+        if (target === 'achievements') renderAchievements(u);
+        if (target === 'leaderboard') renderLeaderboard(u);
+        if (target === 'profile') renderProfile(u);
+      }
+    });
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => { Store.clearUser(); redirect('index.html'); });
+
+  renderDashboardSection(user);
+  renderGames(user);
+  renderProfessions(user);
+  renderTests(user);
+  renderAchievements(user);
+  renderLeaderboard(user);
+  renderProfile(user);
+  initProfSearch();
+}
+
+// ── DASHBOARD SECTION ─────────────────────────────────────────────────────────
+function renderDashboardSection(user) {
+  const matches = getProfessionMatches(user.skillProfile).slice(0, 5);
+  const profList = document.getElementById('prof-matches');
+  if (profList) {
+    profList.innerHTML = matches.map(p => `
+      <div class="prof-item" onclick="viewProf('${p.id}')">
+        <span class="prof-emoji">${p.icon}</span>
+        <div class="prof-info">
+          <div class="prof-name">${p.name}</div>
+          <div class="prof-match">${p.match}% mos</div>
+        </div>
+        <div class="prof-bar-wrap">
+          <div class="prof-bar-track"><div class="prof-bar-fill" style="width:${p.match}%"></div></div>
+        </div>
+      </div>`).join('');
+  }
+
+  const tasks = [
+    { emoji:'🧩', label:"Labirint o'yinini o'yna", xp:80, done: user.completedGames.includes('maze'), section:'games' },
+    { emoji:'🔢', label:"Matematik Sprint o'yna", xp:90, done: user.completedGames.includes('math'), section:'games' },
+    { emoji:'🌍', label:"3 ta kasb o'rgan", xp:50, done: user.viewedProfessions.length >= 3, section:'professions' },
+    { emoji:'🎯', label:"Holland testini topshir", xp:150, done: !!(user.completedTests&&user.completedTests.holland), section:'tests' },
+    { emoji:'👤', label:"Profilni ko'rib chiq", xp:20, done: user.completedGames.length >= 1, section:'profile' },
+  ];
+  const taskList = document.getElementById('task-list');
+  if (taskList) {
+    taskList.innerHTML = tasks.map(t => `
+      <div class="task-item ${t.done ? 'done' : ''}">
+        <span class="task-emoji">${t.emoji}</span>
+        <div class="task-info">
+          <div class="task-label">${t.label}</div>
+          <div class="task-xp">⚡ +${t.xp} XP</div>
+        </div>
+        ${t.done ? '<span class="task-badge">✓ Bajarildi</span>' : `<button class="task-link" onclick="goSection('${t.section}')">Boshlash</button>`}
+      </div>`).join('');
+    const done = tasks.filter(t=>t.done).length;
+    document.getElementById('task-count').textContent = `${done}/${tasks.length} bajarildi`;
+  }
+
+  // Activity feed
+  const feed = document.getElementById('activity-feed');
+  if (feed) {
+    if (!user.activities || user.activities.length === 0) {
+      feed.innerHTML = '<div style="color:#475569;font-size:13px;text-align:center;padding:20px">Hali hech qanday faoliyat yo\'q. O\'yin boshlang!</div>';
+    } else {
+      const activityIcons = { game:'🎮', prof:'💼', test:'🧪' };
+      const activityColors = { game:'rgba(99,102,241,0.15)', prof:'rgba(16,185,129,0.15)', test:'rgba(245,158,11,0.15)' };
+      feed.innerHTML = user.activities.slice(0,6).map(a => {
+        const timeAgo = getTimeAgo(new Date(a.time));
+        return `<div class="activity-item">
+          <div class="activity-icon" style="background:${activityColors[a.type]||'rgba(255,255,255,0.08)'}">${activityIcons[a.type]||'⭐'}</div>
+          <div class="activity-text">${a.text}</div>
+          <div class="activity-time">${timeAgo}</div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  drawRadar(user.skillProfile);
+  drawWeeklyChart(user);
+}
+
+function getTimeAgo(date) {
+  const now = new Date();
+  const diff = Math.floor((now - date) / 1000);
+  if (diff < 60) return 'Hozirgina';
+  if (diff < 3600) return Math.floor(diff/60) + ' daqiqa oldin';
+  if (diff < 86400) return Math.floor(diff/3600) + ' soat oldin';
+  return Math.floor(diff/86400) + ' kun oldin';
+}
+
+function viewProf(id) { goSection('professions'); Store.viewProfession(id); }
+
+// ── Radar Chart ───────────────────────────────────────────────────────────────
+function drawRadar(skills) {
+  const canvas = document.getElementById('radarCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const labels = ['Mantiq','Ijodkorlik','Fazoviy','Til','Matematik','Ijtimoiy','Hissiy','Rahbarlik'];
+  const keys = ['logical','creative','spatial','verbal','mathematical','social','emotional','leadership'];
+  const values = keys.map(k => skills[k] / 100);
+  const N = labels.length;
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+  const R = Math.min(cx, cy) - 44;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let r = 1; r <= 4; r++) {
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) { const angle = (i/N)*2*Math.PI - Math.PI/2; const x = cx+(R*r/4)*Math.cos(angle); const y = cy+(R*r/4)*Math.sin(angle); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.closePath(); ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  for (let i = 0; i < N; i++) {
+    const angle = (i/N)*2*Math.PI - Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(angle),cy+R*Math.sin(angle));
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.stroke();
+  }
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) { const angle = (i/N)*2*Math.PI-Math.PI/2; const x = cx+R*values[i]*Math.cos(angle); const y = cy+R*values[i]*Math.sin(angle); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.closePath();
+  const grad = ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  grad.addColorStop(0,'rgba(168,85,247,0.35)'); grad.addColorStop(1,'rgba(99,102,241,0.15)');
+  ctx.fillStyle = grad; ctx.fill();
+  ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 2.5; ctx.stroke();
+  for (let i = 0; i < N; i++) {
+    const v = values[i]; const angle = (i/N)*2*Math.PI-Math.PI/2;
+    const px = cx+R*v*Math.cos(angle); const py = cy+R*v*Math.sin(angle);
+    ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2);
+    ctx.fillStyle = '#a5b4fc'; ctx.fill();
+  }
+  ctx.font = 'bold 11px Nunito, sans-serif'; ctx.fillStyle = '#64748b'; ctx.textAlign = 'center';
+  for (let i = 0; i < N; i++) {
+    const angle = (i/N)*2*Math.PI-Math.PI/2;
+    const x = cx+(R+26)*Math.cos(angle); const y = cy+(R+26)*Math.sin(angle)+4;
+    ctx.fillText(labels[i], x, y);
+  }
+}
+
+// ── Weekly Chart ──────────────────────────────────────────────────────────────
+function drawWeeklyChart(user) {
+  const canvas = document.getElementById('weeklyChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const days = ['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+  const today = new Date().getDay();
+  const data = [0,0,0,0,0,0,0].map((_,i) => {
+    const base = [120,85,200,60,180,240,90][i] || 50;
+    return user.completedGames.length > 0 ? base + Math.floor(Math.random() * 50) : (i === today ? 50 : 0);
+  });
+  const total = data.reduce((a,b)=>a+b,0);
+  document.getElementById('weeklyTotal').textContent = total;
+  const W = canvas.width, H = canvas.height;
+  const barW = 60, gap = (W - days.length * barW) / (days.length + 1);
+  const maxV = Math.max(...data, 1);
+  ctx.clearRect(0,0,W,H);
+  days.forEach((day, i) => {
+    const x = gap + i*(barW+gap);
+    const barH = (data[i]/maxV) * (H-36);
+    const y = H - barH - 20;
+    const isToday = i === today;
+    const grad = ctx.createLinearGradient(0,y,0,H-20);
+    if (isToday) { grad.addColorStop(0,'#a855f7'); grad.addColorStop(1,'#6366f1'); }
+    else { grad.addColorStop(0,'rgba(99,102,241,0.5)'); grad.addColorStop(1,'rgba(99,102,241,0.2)'); }
+    ctx.beginPath();
+    ctx.roundRect(x, y, barW, barH, [8,8,0,0]);
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.font = isToday ? 'bold 12px Nunito' : '11px Nunito';
+    ctx.fillStyle = isToday ? '#a5b4fc' : '#475569';
+    ctx.textAlign = 'center';
+    ctx.fillText(day, x+barW/2, H-4);
+    if (data[i] > 0) {
+      ctx.font = 'bold 11px Nunito';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(data[i], x+barW/2, y-4);
+    }
+  });
+}
+
+// ── GAMES ─────────────────────────────────────────────────────────────────────
+function renderGames(user) {
+  const grid = document.getElementById('games-grid');
+  if (!grid) return;
+  const diffLabel = { easy:'Oson', medium:"O'rta", hard:'Qiyin' };
+  grid.innerHTML = GAMES.map(g => {
+    const done = user.completedGames.includes(g.id);
+    return `<div class="game-card" onclick="openGame('${g.id}')">
+      <div class="game-emoji">${g.emoji}</div>
+      <div class="game-title">${g.title}</div>
+      <div class="game-desc">${g.desc}</div>
+      <div class="game-tags">${g.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="game-footer">
+        <div class="game-xp ${done?'game-completed'}">${done?'✅ Bajarildi':`⚡ +${g.xp} XP`}</div>
+        <span class="game-difficulty diff-${g.difficulty}">${diffLabel[g.difficulty]}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+let currentGame = null;
+function openGame(id) {
+  currentGame = GAMES.find(g => g.id === id);
+  const modal = document.getElementById('gameModal');
+  document.getElementById('modalTitle').textContent = currentGame.emoji + ' ' + currentGame.title;
+  modal.classList.add('open');
+  const body = document.getElementById('modalBody');
+  if (id === 'maze') renderMaze(body);
+  else if (id === 'memory') renderMemory(body);
+  else if (id === 'colors') renderColors(body);
+  else if (id === 'quiz') renderQuiz(body);
+  else if (id === 'math') renderMath(body);
+  else if (id === 'word') renderWord(body);
+  else if (id === 'pattern') renderPattern(body);
+  else if (id === 'reaction') renderReaction(body);
+}
+
+function closeGame() { document.getElementById('gameModal').classList.remove('open'); currentGame = null; }
+
+function finishGame(score) {
+  if (!currentGame) return;
+  const u2 = Store.completeGame(currentGame.id, currentGame.skills);
+  const u3 = Store.updateXP(currentGame.xp);
+  const user = Store.getUser();
+  updateAllCounts(user);
+  renderGames(user);
+  renderDashboardSection(user);
+  showToast(`${currentGame.title} bajarildi!`, `Ball: ${score}`, currentGame.xp, currentGame.emoji);
+  document.getElementById('modalBody').innerHTML = `
+    <div style="text-align:center;padding:24px 0">
+      <div style="font-size:72px;margin-bottom:16px;animation:levelupPop 0.5s cubic-bezier(0.34,1.56,0.64,1)">🎉</div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:32px;font-weight:700;color:#fff;margin-bottom:8px">Zo'r! +${currentGame.xp} XP</div>
+      <div style="color:#64748b;margin-bottom:8px">Ball: <span style="color:#f59e0b;font-weight:700">${score}</span></div>
+      <div style="color:#64748b;margin-bottom:24px">Jami XP: <span style="color:#a5b4fc;font-weight:700">${user.xp}</span></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-glow btn-primary" onclick="closeGame()">Davom etish ✓</button>
+        <button class="btn-glass" onclick="openGame('${currentGame.id}')">🔄 Qayta o'yna</button>
+      </div>
+    </div>`;
+}
+
+// Game: Maze
+function renderMaze(container) {
+  const MAZE = [[0,1,0,0,0,1,0],[0,1,0,1,0,1,0],[0,0,0,1,0,0,0],[1,1,0,1,1,0,1],[0,0,0,0,0,0,0],[0,1,1,1,0,1,0],[0,0,0,0,0,1,2]];
+  let pos = {x:0,y:0}, moves=0, time=90, won=false;
+  let timer;
+  function render() {
+    const cells = MAZE.map((row,y) => row.map((cell,x) => {
+      let cls = 'maze-cell ';
+      if (pos.x===x&&pos.y===y) cls+='player';
+      else if (cell===1) cls+='wall';
+      else if (cell===2) cls+='goal';
+      else cls+='path';
+      const inner = (pos.x===x&&pos.y===y)?'🧒':(cell===2)?'🏁':'';
+      return `<div class="${cls}">${inner}</div>`;
+    }).join('')).join('');
+    container.innerHTML = `<div class="game-stats-bar"><span>⏰ ${time}s</span><span>👣 ${moves} qadam</span></div>
+      <div class="maze-grid">${cells}</div>
+      <div class="maze-controls">
+        <div class="ctrl-empty"></div><button class="ctrl-btn" onclick="mazeMove(0,-1)">↑</button><div class="ctrl-empty"></div>
+        <button class="ctrl-btn" onclick="mazeMove(-1,0)">←</button><button class="ctrl-btn" onclick="mazeMove(0,1)">↓</button><button class="ctrl-btn" onclick="mazeMove(1,0)">→</button>
+      </div>
+      <p style="text-align:center;color:#475569;font-size:12px;margin-top:10px">Klaviatura strelkalaridan ham foydalanish mumkin</p>`;
+  }
+  window.mazeMove = (dx,dy) => {
+    if (won) return;
+    const nx=pos.x+dx, ny=pos.y+dy;
+    if (nx<0||ny<0||nx>=7||ny>=7||MAZE[ny][nx]===1) return;
+    pos={x:nx,y:ny}; moves++;
+    if (MAZE[ny][nx]===2) { won=true; clearInterval(timer); window.removeEventListener('keydown',keyH); setTimeout(()=>finishGame(Math.max(100-moves*2,10)),300); }
+    render();
+  };
+  const keyH = e => { const m={'ArrowUp':[0,-1],'ArrowDown':[0,1],'ArrowLeft':[-1,0],'ArrowRight':[1,0]}; if (m[e.key]) { e.preventDefault(); window.mazeMove(...m[e.key]); } };
+  window.addEventListener('keydown', keyH);
+  timer = setInterval(()=>{ time--; if(time<=0){clearInterval(timer);window.removeEventListener('keydown',keyH);finishGame(5);return;} const s=container.querySelector('.game-stats-bar span'); if(s)s.textContent='⏰ '+time+'s'; },1000);
+  render();
+}
+
+// Game: Memory
+function renderMemory(container) {
+  const EMOJIS = ['🚀','💻','🎨','🧬','⚙️','🏗️','✈️','🎵','🌍','🎮','🔬','🏆'];
+  let cards = [...EMOJIS,...EMOJIS].map((e,i)=>({id:i,emoji:e,flipped:false,matched:false}));
+  for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}
+  let selected=[],moves=0,locked=false;
+  function render(){
+    container.innerHTML=`<div class="game-stats-bar"><span>👣 ${moves} qadam</span><span>✅ ${cards.filter(c=>c.matched).length/2}/${EMOJIS.length}</span></div>
+      <div class="memory-grid" style="grid-template-columns:repeat(6,1fr);max-width:420px">
+        ${cards.map(c=>`<div class="mem-card ${c.flipped?'flipped':''} ${c.matched?'matched':''}" onclick="memFlip(${c.id})"><span>${c.emoji}</span></div>`).join('')}
+      </div>`;
+  }
+  window.memFlip = id => {
+    if(locked) return;
+    const card=cards.find(c=>c.id===id);
+    if(!card||card.flipped||card.matched||selected.includes(id)) return;
+    card.flipped=true; selected.push(id);
+    if(selected.length===2){
+      moves++; locked=true;
+      const [a,b]=selected.map(id=>cards.find(c=>c.id===id));
+      if(a.emoji===b.emoji){ a.matched=b.matched=true; selected=[]; locked=false; if(cards.every(c=>c.matched)){render();setTimeout(()=>finishGame(Math.max(120-moves*3,10)),500);return;} }
+      else { setTimeout(()=>{a.flipped=b.flipped=false;selected=[];locked=false;render();},900); }
+    }
+    render();
+  };
+  render();
+}
+
+// Game: Colors
+function renderColors(container) {
+  const palettes = [
+    {name:'Bahor',colors:['#f9a8d4','#86efac','#93c5fd','#fde68a'],correct:0},
+    {name:'Kuz',colors:['#f97316','#92400e','#d97706','#78350f'],correct:2},
+    {name:'Okean',colors:['#0284c7','#0369a1','#38bdf8','#7dd3fc'],correct:1},
+    {name:'Qorong\'u',colors:['#4c1d95','#1e1b4b','#3b0764','#1e3a5f'],correct:0},
+    {name:'Issiq',colors:['#dc2626','#ea580c','#ca8a04','#eab308'],correct:3},
+  ];
+  let round=0,score=0;
+  function ask(){
+    if(round>=palettes.length){finishGame(score*20);return;}
+    const p=palettes[round];
+    container.innerHTML=`<div style="text-align:center;margin-bottom:20px">
+      <div style="color:#fff;font-weight:700;font-size:18px;margin-bottom:4px">Kayfiyat: "<span style="color:#a5b4fc">${p.name}</span>"</div>
+      <div style="color:#64748b;font-size:13px">Eng mos rangni tanlang (${round+1}/${palettes.length})</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:300px;margin:0 auto">
+      ${p.colors.map((c,i)=>`<button onclick="colorPick(${i})" style="height:80px;border-radius:18px;background:${c};border:3px solid transparent;cursor:pointer;transition:all 0.15s" onmouseover="this.style.transform='scale(1.06)';this.style.borderColor='#fff'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='transparent'"></button>`).join('')}
+    </div>`;
+  }
+  window.colorPick=i=>{if(i===palettes[round].correct)score++;round++;ask();};
+  ask();
+}
+
+// Game: Quiz
+function renderQuiz(container) {
+  const questions = [
+    {q:"Qaysi kasbni ko'proq yoqtirasan?", opts:['Dasturchi','Shifokor','Arxitektor','Musiqachi'], skills:['logical','social','spatial','creative']},
+    {q:"Bo'sh vaqtingizda nima qilasiz?", opts:['Kod yozish','Kitob o\'qish','Rasm chizish','Sport'], skills:['logical','verbal','creative','bodily']},
+    {q:"Eng yaxshi ko'rgan darsingiz?", opts:['Matematika','Biologiya','Adabiyot','Jismoniy tarbiya'], skills:['mathematical','logical','verbal','bodily']},
+    {q:"Qaysi muhitda ishlashni yoqtirasiz?", opts:['Ofis','Kasalxona','Studiya','Ochiq havo'], skills:['logical','social','creative','spatial']},
+    {q:"Jamoadagi rolingiz qaysi?", opts:['Rahbar','Ijrochi','Ijodkor','Analitik'], skills:['leadership','social','creative','logical']},
+  ];
+  let idx=0,score=0;
+  function ask(){
+    if(idx>=questions.length){finishGame(score*20);return;}
+    const q=questions[idx];
+    container.innerHTML=`<div style="margin-bottom:20px">
+      <div style="color:#94a3b8;font-size:13px;margin-bottom:8px">Savol ${idx+1}/${questions.length}</div>
+      <div style="color:#fff;font-weight:700;font-size:17px">${q.q}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${q.opts.map((o,i)=>`<button onclick="quizPick(${i})" class="test-option">${o}</button>`).join('')}
+    </div>`;
+  }
+  window.quizPick=i=>{score++;idx++;ask();};
+  ask();
+}
+
+// Game: Math Sprint
+function renderMath(container) {
+  let score=0,time=30,total=0,timer2;
+  function newQ(){
+    const ops=['+','-','×'];const op=ops[Math.floor(Math.random()*ops.length)];
+    let a,b,ans;
+    if(op==='+'){ a=Math.floor(Math.random()*50)+1; b=Math.floor(Math.random()*50)+1; ans=a+b; }
+    else if(op==='-'){ a=Math.floor(Math.random()*50)+10; b=Math.floor(Math.random()*a)+1; ans=a-b; }
+    else { a=Math.floor(Math.random()*12)+1; b=Math.floor(Math.random()*12)+1; ans=a*b; }
+    const wrongs=[ans+Math.floor(Math.random()*5)+1,ans-Math.floor(Math.random()*5)-1,ans+Math.floor(Math.random()*10)+2].filter(x=>x!==ans&&x>0);
+    const opts=[ans,...wrongs.slice(0,3)].sort(()=>Math.random()-0.5);
+    container.querySelector('#math-q').textContent = `${a} ${op} ${b} = ?`;
+    container.querySelector('#math-opts').innerHTML = opts.map(o=>`<button onclick="mathPick(${o},${ans})" class="test-option" style="text-align:center;font-size:22px;font-weight:800;font-family:'Fredoka',sans-serif">${o}</button>`).join('');
+  }
+  container.innerHTML=`<div class="game-stats-bar"><span id="math-time">⏰ ${time}s</span><span id="math-score">✅ ${score}/${total}</span></div>
+    <div style="text-align:center;margin:20px 0;font-family:'Fredoka',sans-serif;font-size:36px;font-weight:700;color:#fff" id="math-q">...</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="math-opts"></div>`;
+  timer2=setInterval(()=>{
+    time--;
+    const ts=container.querySelector('#math-time'); if(ts)ts.textContent='⏰ '+time+'s';
+    if(time<=0){clearInterval(timer2);finishGame(score*10);}
+  },1000);
+  window.mathPick=(chosen,correct)=>{
+    total++;
+    if(chosen===correct){score++;const sc=container.querySelector('#math-score');if(sc)sc.textContent=`✅ ${score}/${total}`;}
+    else{const sc=container.querySelector('#math-score');if(sc)sc.textContent=`✅ ${score}/${total}`;}
+    newQ();
+  };
+  newQ();
+}
+
+// Game: Word (scramble)
+function renderWord(container) {
+  const words=[{w:'DASTURCHI',h:'Kod yozuvchi mutaxassis'},{w:'MUHANDIS',h:'Texnik qurilmalar yaratadi'},{w:'SHIFOKOR',h:'Odamlarni davolaydi'},{w:'ARXITEKTOR',h:'Binolar loyihalaydi'},{w:'PSIXOLOG',h:'Ruhiyat mutaxassisi'},{w:'MUSIQACHI',h:'Musiqa ijro etadi'},{w:'TADBIRKOR',h:'Biznes yuritadi'},{w:'JURNALIST',h:'Yangilik yozadi'}];
+  let idx2=0,score=0;
+  function ask(){
+    if(idx2>=words.length){finishGame(score*12);return;}
+    const {w,h}=words[idx2];
+    const scramble=w.split('').sort(()=>Math.random()-0.5).join('');
+    container.innerHTML=`<div style="text-align:center;margin-bottom:20px">
+      <div style="color:#64748b;font-size:13px;margin-bottom:8px">So'z ${idx2+1}/${words.length}</div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:36px;font-weight:700;color:#a5b4fc;letter-spacing:8px;margin-bottom:8px">${scramble}</div>
+      <div style="color:#475569;font-size:13px;font-style:italic">💡 Maslahat: ${h}</div>
+    </div>
+    <input id="wordInput" type="text" placeholder="Javobingizni kiriting..." class="search-input" style="text-transform:uppercase;font-size:18px;font-weight:700;text-align:center" oninput="this.value=this.value.toUpperCase()" />
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button onclick="wordCheck('${w}')" class="btn-glow btn-primary" style="flex:1;justify-content:center;font-size:14px;padding:12px">✓ Tekshirish</button>
+      <button onclick="wordSkip()" class="btn-glass" style="font-size:13px;padding:12px">O'tkazib yuborish</button>
+    </div>
+    <div id="wordFeedback" style="text-align:center;margin-top:12px;font-weight:700;font-size:14px"></div>`;
+    setTimeout(()=>{ const inp=container.querySelector('#wordInput'); if(inp){inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')window.wordCheck(w);});} },100);
+  }
+  window.wordCheck=(correct)=>{ const inp=container.querySelector('#wordInput'); const val=inp?inp.value.trim():''; if(val===correct){score++;idx2++;setTimeout(ask,600);const fb=container.querySelector('#wordFeedback');if(fb){fb.textContent='✅ To\'g\'ri!';fb.style.color='#10b981';}}else{const fb=container.querySelector('#wordFeedback');if(fb){fb.textContent='❌ Noto\'g\'ri! Qayta urinib ko\'ring';fb.style.color='#ef4444';}} };
+  window.wordSkip=()=>{idx2++;ask();};
+  ask();
+}
+
+// Game: Pattern
+function renderPattern(container) {
+  const patterns=[
+    {seq:[2,4,6,8,'?'],ans:10,opts:[9,10,11,12]},
+    {seq:[1,3,6,10,'?'],ans:15,opts:[13,14,15,16]},
+    {seq:[3,9,27,81,'?'],ans:243,opts:[162,243,324,216]},
+    {seq:[100,50,25,'?'],ans:12.5,opts:[12,12.5,13,15]},
+    {seq:[1,1,2,3,5,'?'],ans:8,opts:[6,7,8,9]},
+    {seq:[2,6,12,20,'?'],ans:30,opts:[28,30,32,36]},
+    {seq:[64,32,16,'?'],ans:8,opts:[4,6,8,10]},
+    {seq:[5,10,20,40,'?'],ans:80,opts:[60,70,80,90]},
+  ];
+  let idx3=0,score=0;
+  function ask(){
+    if(idx3>=patterns.length){finishGame(score*12);return;}
+    const p=patterns[idx3];
+    container.innerHTML=`<div style="text-align:center;margin-bottom:24px">
+      <div style="color:#64748b;font-size:13px;margin-bottom:12px">Naqsh ${idx3+1}/${patterns.length} — Keyingi soni toping</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px">
+        ${p.seq.map(v=>`<div style="width:52px;height:52px;border-radius:14px;background:${v==='?'?'linear-gradient(135deg,#6366f1,#a855f7)':'rgba(255,255,255,0.08)'};border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-size:${v==='?'?'28px':'20px'};font-weight:700;color:${v==='?'?'#fff':'#fff'}">${v}</div>`).join('<div style="color:#475569;font-size:20px">→</div>')}
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${p.opts.map(o=>`<button onclick="patternPick(${o},${p.ans})" class="test-option" style="text-align:center;font-size:22px;font-weight:800;font-family:'Fredoka',sans-serif">${o}</button>`).join('')}
+    </div>`;
+  }
+  window.patternPick=(chosen,correct)=>{ if(chosen===correct)score++; idx3++; ask(); };
+  ask();
+}
+
+// Game: Reaction
+function renderReaction(container) {
+  let score=0,total=0,missed=0,gameOver=false,activeTimeout,nextTimeout;
+  function spawnTarget(){
+    if(gameOver) return;
+    const btn=container.querySelector('#reactionArea');
+    if(!btn) return;
+    const positions=[{top:'20%',left:'30%'},{top:'50%',left:'60%'},{top:'70%',left:'20%'},{top:'30%',left:'70%'},{top:'60%',left:'50%'}];
+    const pos=positions[Math.floor(Math.random()*positions.length)];
+    const emojis=['🎯','⭐','💎','🏆','🌟'];
+    const em=emojis[Math.floor(Math.random()*emojis.length)];
+    const target=document.createElement('div');
+    target.style.cssText=`position:absolute;top:${pos.top};left:${pos.left};width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;transform:scale(0);transition:transform 0.2s;box-shadow:0 4px 20px rgba(99,102,241,0.5)`;
+    target.textContent=em; target.id='activeTarget';
+    btn.appendChild(target);
+    setTimeout(()=>{if(target.parentNode)target.style.transform='scale(1)'},50);
+    let clicked=false;
+    target.onclick=()=>{if(clicked)return;clicked=true;score++;total++;target.style.transform='scale(1.4)';target.style.opacity='0';setTimeout(()=>target.remove(),200);updateUI();clearTimeout(activeTimeout);nextTimeout=setTimeout(spawnTarget,700+Math.random()*500);};
+    activeTimeout=setTimeout(()=>{if(!clicked){missed++;total++;if(target.parentNode)target.remove();updateUI();if(missed>=5){gameOver=true;finishGame(score*15);return;}nextTimeout=setTimeout(spawnTarget,400);}},1800);
+  }
+  function updateUI(){
+    const s=container.querySelector('#react-score');if(s)s.textContent=`🎯 ${score}/${total}`;
+    const m=container.querySelector('#react-miss');if(m){m.textContent=`❌ ${missed}/5`;if(missed>=3)m.style.color='#ef4444';}
+  }
+  container.innerHTML=`<div class="game-stats-bar"><span id="react-score">🎯 0/0</span><span id="react-miss">❌ 0/5</span></div>
+    <div id="reactionArea" style="position:relative;height:260px;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.1);border-radius:20px;margin:12px 0;overflow:hidden">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#475569;font-size:13px;pointer-events:none" id="reactionHint">Nishonlarni bosing!</div>
+    </div>
+    <div style="color:#64748b;font-size:12px;text-align:center">5 ta nishon o'tkazib yuborilsa o'yin tugaydi</div>`;
+  setTimeout(spawnTarget, 800);
+}
+
+// ── PROFESSIONS ───────────────────────────────────────────────────────────────
+let currentField='Barchasi', searchQuery='';
+function renderProfessions(user) {
+  const grid=document.getElementById('prof-grid');
+  if(!grid)return;
+  const matches=getProfessionMatches(user.skillProfile);
+  const filtered=matches.filter(p=>{
+    const q=searchQuery.toLowerCase();
+    const mQ=!q||p.name.toLowerCase().includes(q)||p.field.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q));
+    const mF=currentField==='Barchasi'||p.field===currentField;
+    return mQ&&mF;
+  });
+  grid.innerHTML=filtered.map(p=>{
+    const cls=p.match>=70?'high':p.match>=50?'mid':'low';
+    return `<div class="prof-card" onclick="showProfDetail('${p.id}')">
+      <div class="prof-card-emoji">${p.icon}</div>
+      <div class="prof-card-name">${p.name}</div>
+      <div class="prof-card-field">${p.field}</div>
+      <div class="match-bar"><div class="match-fill ${cls}" style="width:${p.match}%"></div></div>
+      <div class="match-pct ${cls}">${p.match}% mos</div>
+    </div>`;
+  }).join('')||'<div style="color:#475569;text-align:center;padding:60px;grid-column:1/-1;font-size:15px">🔍 Hech narsa topilmadi</div>';
+}
+
+function showProfDetail(id) {
+  const user=Store.getUser(); Store.viewProfession(id);
+  const matches=getProfessionMatches(user.skillProfile);
+  const p=matches.find(m=>m.id===id); if(!p)return;
+  const cls=p.match>=70?'#10b981':p.match>=50?'#f59e0b':'#64748b';
+  document.getElementById('profModalTitle').textContent=p.icon+' '+p.name;
+  document.getElementById('profModalBody').innerHTML=`
+    <div style="text-align:center;padding:8px 0 24px">
+      <div style="font-size:64px;margin-bottom:12px">${p.icon}</div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:4px">${p.name}</div>
+      <div style="color:#64748b;font-size:14px;margin-bottom:16px">${p.field}</div>
+      <div style="font-size:32px;font-weight:800;color:${cls};font-family:'Fredoka',sans-serif">${p.match}% mos</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:16px;padding:16px;margin-bottom:16px;color:#94a3b8;font-size:14px;line-height:1.7">${p.desc}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:14px;text-align:center">
+        <div style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:4px">💰 Maosh</div>
+        <div style="color:#fff;font-weight:700;font-size:13px">${p.salary}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:14px;text-align:center">
+        <div style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:4px">📚 Ta'lim</div>
+        <div style="color:#fff;font-weight:700;font-size:13px">${p.years}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:14px;text-align:center">
+        <div style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:4px">🏫 Soha</div>
+        <div style="color:#fff;font-weight:700;font-size:11px">${p.uni}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${p.tags.map(t=>`<span style="background:rgba(99,102,241,0.15);color:#a5b4fc;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px">${t}</span>`).join('')}</div>
+    <button onclick="goSection('games');closeProfModal();" style="width:100%;padding:14px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:700;font-size:14px;border-radius:14px;border:none;cursor:pointer;font-family:'Nunito',sans-serif">🎮 Bu kasb uchun o'yin o'yna</button>`;
+  document.getElementById('profModal').classList.add('open');
+  updateAllCounts(Store.getUser());
+}
+
+function closeProfModal() { document.getElementById('profModal').classList.remove('open'); renderProfessions(Store.getUser()); }
+
+function initProfSearch() {
+  const si=document.getElementById('profSearch');
+  if(si) si.addEventListener('input',e=>{searchQuery=e.target.value;renderProfessions(Store.getUser());});
+  document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    currentField=btn.dataset.field;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProfessions(Store.getUser());
+  }));
+}
+
+// ── TESTS ─────────────────────────────────────────────────────────────────────
+function renderTests(user) {
+  const grid=document.getElementById('test-grid');
+  if(!grid)return;
+  grid.innerHTML=TESTS.map(t=>{
+    const done=user.completedTests&&user.completedTests[t.id];
+    return `<div class="test-card" style="background:${t.color}" onclick="openTest('${t.id}')">
+      ${done?`<div class="test-result-badge">✓ Bajarildi</div>`:''}
+      <div class="test-card-icon">${t.emoji}</div>
+      <div class="test-card-title">${t.title}</div>
+      <div class="test-card-desc">${t.desc}</div>
+      <div class="test-card-meta">
+        <div class="test-meta-item">⏱ ${t.duration}</div>
+        <div class="test-meta-item">❓ ${t.questions} savol</div>
+        <div class="test-meta-item">⚡ +${t.xp} XP</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openTest(id) {
+  const test=TESTS.find(t=>t.id===id);
+  if(!test)return;
+  document.getElementById('testModalTitle').textContent=test.emoji+' '+test.title;
+  document.getElementById('testModal').classList.add('open');
+  runTest(test);
+}
+
+function closeTestModal() { document.getElementById('testModal').classList.remove('open'); }
+
+function runTest(test) {
+  const body=document.getElementById('testModalBody');
+  const qs=test.questions_data;
+  let idx=0;
+  const scores={};
+  Object.keys(test.types).forEach(k=>{scores[k]=0;});
+
+  function ask(){
+    if(idx>=qs.length){showTestResult();return;}
+    const q=qs[idx];
+    const pct=Math.round(idx/qs.length*100);
+    body.innerHTML=`<div class="test-progress"><div class="test-progress-fill" style="width:${pct}%"></div></div>
+      <div style="color:#64748b;font-size:13px;margin-bottom:8px">Savol ${idx+1}/${qs.length}</div>
+      <div style="color:#fff;font-weight:700;font-size:16px;margin-bottom:20px;line-height:1.6">${q.q}</div>
+      <div>
+        <button onclick="testAnswer('${q.type}',3)" class="test-option">✅ Ha, juda ko'p</button>
+        <button onclick="testAnswer('${q.type}',2)" class="test-option">👍 Biroz yoqadi</button>
+        <button onclick="testAnswer('${q.type}',1)" class="test-option">😐 Neytral</button>
+        <button onclick="testAnswer('${q.type}',0)" class="test-option">❌ Yoqmaydi</button>
+      </div>`;
+  }
+
+  window.testAnswer=(type,val)=>{scores[type]=(scores[type]||0)+val;idx++;ask();};
+
+  function showTestResult(){
+    const maxScore=Object.values(scores).reduce((a,b)=>Math.max(a,b),0)||1;
+    const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+    const top=sorted[0];
+    const result={type:top[0],scores};
+    const u=Store.saveTestResult(test.id,result);
+    if(u){const u2=Store.updateXP(test.xp);updateAllCounts(u2||Store.getUser());}
+    showToast(`${test.title} topshirildi!`, `Asosiy tur: ${test.types[top[0]]}`, test.xp, test.emoji);
+    body.innerHTML=`<div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:56px;margin-bottom:8px">🎉</div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:4px">Test yakunlandi!</div>
+      <div style="color:#64748b;font-size:14px;margin-bottom:16px">Sizning asosiy turingiz:</div>
+      <div style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(168,85,247,0.2));border:1px solid rgba(99,102,241,0.3);border-radius:20px;padding:20px;margin-bottom:20px">
+        <div style="font-family:'Fredoka',sans-serif;font-size:36px;font-weight:700;color:#a5b4fc;margin-bottom:4px">${test.types[top[0]]}</div>
+        <div style="color:#94a3b8;font-size:14px">${test.typeDesc[top[0]]}</div>
+      </div>
+    </div>
+    <div style="margin-bottom:20px">
+      <div style="color:#64748b;font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px">Barcha natijalar:</div>
+      <div class="result-type-grid">
+        ${sorted.map(([k,v])=>`<div class="result-type-item">
+          <div class="result-type-score" style="color:${k===top[0]?'#a5b4fc':'#fff'}">${Math.round(v/maxScore*100)}%</div>
+          <div class="result-type-label">${test.types[k]}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <button onclick="closeTestModal();renderTests(Store.getUser())" class="btn-glow btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:14px">Davom etish ✓</button>`;
+    renderAchievements(Store.getUser());
+    renderProfile(Store.getUser());
+  }
+  ask();
+}
+
+// ── ACHIEVEMENTS ──────────────────────────────────────────────────────────────
+function renderAchievements(user) {
+  const grid=document.getElementById('achievements-grid');
+  if(!grid)return;
+  const unlocked=getUnlockedAchievements(user);
+  const unlockedIds=unlocked.map(a=>a.id);
+  const total=ACHIEVEMENTS.length;
+  document.getElementById('achUnlockedCount').textContent=unlocked.length;
+  document.getElementById('achTotalCount').textContent=total;
+  document.querySelectorAll('.js-ach-count').forEach(el=>el.textContent=unlocked.length);
+  grid.innerHTML=ACHIEVEMENTS.map(a=>{
+    const isUnlocked=unlockedIds.includes(a.id);
+    return `<div class="achievement-card ${isUnlocked?'unlocked':'locked'}">
+      ${!isUnlocked?'<div class="locked-overlay">🔒</div>':''}
+      <div class="achievement-icon">${a.icon}</div>
+      <div class="achievement-name">${a.name}</div>
+      <div class="achievement-desc">${a.desc}</div>
+      ${isUnlocked?`<div class="achievement-xp">+${a.xp} XP</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ── LEADERBOARD ───────────────────────────────────────────────────────────────
+function renderLeaderboard(user) {
+  const myEntry={name:user.name,letter:user.name[0],level:user.level,xp_week:Math.min(user.xp,400),xp_all:user.xp};
+  const weekData=[...LEADERBOARD_DATA,myEntry].sort((a,b)=>b.xp_week-a.xp_week);
+  const allData=[...LEADERBOARD_DATA,myEntry].sort((a,b)=>b.xp_all-a.xp_all);
+  function renderList(id,data,key){
+    const el=document.getElementById(id); if(!el)return;
+    const rankEmojis=['🥇','🥈','🥉'];
+    el.innerHTML=data.slice(0,8).map((d,i)=>{
+      const isMe=d.name===user.name;
+      return `<div class="leaderboard-item ${isMe?'me':''}">
+        <div class="leaderboard-rank ${i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':''}">${rankEmojis[i]||i+1}</div>
+        <div class="lb-avatar">${d.letter}</div>
+        <div class="lb-info">
+          <div class="lb-name">${d.name}${isMe?' (Siz)':''}</div>
+          <div class="lb-level">Daraja ${d.level}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="lb-xp">${d[key].toLocaleString()}</div>
+          <div class="lb-xp-label">XP</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  renderList('leaderboard-weekly',weekData,'xp_week');
+  renderList('leaderboard-all',allData,'xp_all');
+}
+
+// ── PROFILE ───────────────────────────────────────────────────────────────────
+function renderProfile(user) {
+  const heroSection=document.getElementById('profile-hero-section');
+  if(heroSection){
+    const xpPct=((user.xp%500)/500*100).toFixed(0);
+    const unlocked=getUnlockedAchievements(user);
+    heroSection.innerHTML=`<div class="profile-hero" style="margin-bottom:20px">
+      <div class="profile-avatar-big">${user.name[0]}</div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:30px;font-weight:700;color:#fff;margin-bottom:4px">${user.name}</div>
+      <div style="color:#94a3b8;font-size:14px;margin-bottom:4px">${user.email}</div>
+      <div style="display:inline-block;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;font-size:13px;font-weight:700;padding:5px 16px;border-radius:99px;margin-bottom:16px">Daraja ${user.level} ✨</div>
+      <div style="max-width:340px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:12px;color:#64748b">XP</span>
+          <span style="font-size:12px;color:#64748b">${user.xp%500}/500</span>
+        </div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:${xpPct}%"></div></div>
+      </div>
+      <div class="profile-stats">
+        <div><div class="profile-stat-val">${user.xp}</div><div class="profile-stat-label">Jami XP</div></div>
+        <div><div class="profile-stat-val">${user.level}</div><div class="profile-stat-label">Daraja</div></div>
+        <div><div class="profile-stat-val">${user.streak}</div><div class="profile-stat-label">Streak 🔥</div></div>
+        <div><div class="profile-stat-val">${unlocked.length}</div><div class="profile-stat-label">Yutuq 🏅</div></div>
+      </div>
+    </div>`;
+  }
+
+  const skillsBars=document.getElementById('skills-bars');
+  if(skillsBars){
+    const skMap={logical:'Mantiqiy 🧠',creative:'Ijodkor 🎨',spatial:'Fazoviy 🗺️',verbal:'Verbal 📝',mathematical:'Matematik 🔢',social:'Ijtimoiy 🤝',emotional:'Hissiy ❤️',leadership:'Rahbarlik 👑'};
+    skillsBars.innerHTML=Object.entries(skMap).map(([k,label])=>`
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">${label}</span><span class="skill-bar-pct">${Math.round(user.skillProfile[k])}%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${Math.round(user.skillProfile[k])}%"></div></div>
+      </div>`).join('');
+  }
+
+  const xpLabel=document.getElementById('xp-progress-label');
+  if(xpLabel)xpLabel.textContent=`Daraja ${user.level} → ${user.level+1}`;
+  const xpBar=document.querySelector('.js-profile-xp-bar');
+  if(xpBar)xpBar.style.width=((user.xp%500)/500*100)+'%';
+  const xpNum=document.getElementById('xp-num');
+  if(xpNum)xpNum.textContent=`${user.xp%500} / 500 XP`;
+
+  const badgesDisplay=document.getElementById('profile-badges-display');
+  if(badgesDisplay){
+    const unlocked=getUnlockedAchievements(user);
+    if(unlocked.length===0){badgesDisplay.innerHTML='<div style="color:#475569;font-size:13px">Hali yutuq ochilmagan</div>';}
+    else{badgesDisplay.innerHTML=unlocked.map(a=>`<div class="profile-badge" title="${a.name}">${a.icon}</div>`).join('');}
+  }
+
+  const gamesStats=document.getElementById('games-stats-profile');
+  if(gamesStats){
+    gamesStats.innerHTML=GAMES.map(g=>{
+      const done=user.completedGames.includes(g.id);
+      return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span style="font-size:20px">${g.emoji}</span>
+        <span style="font-size:13px;font-weight:600;color:${done?'#fff':'#475569'};flex:1">${g.title}</span>
+        ${done?'<span style="color:#10b981;font-size:13px;font-weight:700">✓ Bajarildi</span>':'<span style="color:#475569;font-size:11px">—</span>'}
+      </div>`;
+    }).join('');
+  }
+
+  const testsResults=document.getElementById('tests-results-profile');
+  if(testsResults){
+    const ct=user.completedTests||{};
+    if(Object.keys(ct).length===0){testsResults.innerHTML='<div style="color:#475569;font-size:13px">Hali test topshirilmagan</div>';}
+    else{
+      testsResults.innerHTML=TESTS.map(t=>{
+        const r=ct[t.id];
+        if(!r)return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span>${t.emoji}</span><span style="color:#475569;font-size:13px">${t.title} — topshirilmagan</span></div>`;
+        const typeLabel=t.types[r.type]||r.type;
+        return `<div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:12px;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:18px">${t.emoji}</span><span style="font-size:13px;font-weight:700;color:#fff">${t.title}</span></div>
+          <div style="font-size:12px;color:#64748b">Asosiy tur: <span style="color:#a5b4fc;font-weight:700">${typeLabel}</span></div>
+        </div>`;
+      }).join('');
+    }
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // If not logged in, create demo user for direct access
+  if (!Store.getUser()) {
+    const demo = Store.createUser('Ali Karimov', 'ali@demo.uz', 'child', 12);
+    demo.xp = 1250; demo.level = 5; demo.streak = 7;
+    demo.completedGames = ['maze', 'colors'];
+    demo.skillProfile = {logical:85,creative:72,spatial:91,verbal:45,mathematical:78,social:63,emotional:58,leadership:42};
+    demo.activities = [
+      {type:'game',text:'🧩 <strong>Labirint</strong> o\'yinini bajardingiz',time:new Date(Date.now()-3600000).toISOString()},
+      {type:'game',text:'🎨 <strong>Ranglar</strong> o\'yinini bajardingiz',time:new Date(Date.now()-7200000).toISOString()},
+      {type:'prof',text:'💼 <strong>Dasturchi</strong> kasbi bilan tanishdingiz',time:new Date(Date.now()-86400000).toISOString()},
+    ];
+    Store.setUser(demo);
+  }
+  initDashboard();
+});
+  </script>
+</body>
+</html>
